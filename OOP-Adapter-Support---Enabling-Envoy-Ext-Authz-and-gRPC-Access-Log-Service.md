@@ -133,9 +133,13 @@ And then you are done! This version of Mixer Server will now run without using M
 Note, there are some differences between Ext-Authz and Access Log Report and Mixer Client:
 
 -The new version only reports inbound requests instead of both inbound and outbound.
+
 -For migration when both Envoy gRPC Access Log Service and Mixer Client Report are enabled, you can use the attribute `context.reporter.uid` (which will have the value “envoy_accesslog_service”) for messages sent via Envoy Accesslog Service. This allows you to distinguish during the time when there are double reports.
+
 -AccessLog requires headers to be specified in the configurations above. This can be seen with :authority and content-type. It uses content-type to distinguish between http and grpc and it uses :authority to get the host.
+
 -Mixer is periodic report for TCP connections but for ALS it only reports when connection closes.
+
 -connection.mtls is also set to unknown with Access Log Service.
 
 ### Transition to version 1.8 
