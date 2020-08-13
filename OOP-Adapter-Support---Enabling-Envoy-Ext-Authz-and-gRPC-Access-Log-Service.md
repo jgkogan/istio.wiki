@@ -116,7 +116,7 @@ spec:
 Run these commands to enable Ext-Authz and Access Log Service in the istio sidecar proxies.
 ```bash
 kubectl apply -f enable_envoy_extauth.yaml
-``
+```
 ```bash
 kubectl apply -f enable_envoy_als.yaml
 ```
@@ -132,10 +132,32 @@ And then you are done! This version of Mixer Server will now run without using M
 
 Note, there are some differences between Ext-Authz and Access Log Report and Mixer Client:
 
-The new version only reports inbound requests instead of both inbound and outbound.
-For migration when both Envoy gRPC Access Log Service and Mixer Client Report are enabled, you can use the attribute `context.reporter.uid` (which will have the value “envoy_accesslog_service”) for messages sent via Envoy Accesslog Service. This allows you to distinguish during the time when there are double reports.
-AccessLog requires headers to be specified in the configurations above. This can be seen with :authority and content-type. It uses content-type to distinguish between http and grpc and it uses :authority to get the host.
-Mixer is periodic report for TCP connections but for ALS it only reports when connection closes.
-Connection.mtls is also set to unknown in ALS.
+-The new version only reports inbound requests instead of both inbound and outbound.
+-For migration when both Envoy gRPC Access Log Service and Mixer Client Report are enabled, you can use the attribute `context.reporter.uid` (which will have the value “envoy_accesslog_service”) for messages sent via Envoy Accesslog Service. This allows you to distinguish during the time when there are double reports.
+-AccessLog requires headers to be specified in the configurations above. This can be seen with :authority and content-type. It uses content-type to distinguish between http and grpc and it uses :authority to get the host.
+-Mixer is periodic report for TCP connections but for ALS it only reports when connection closes.
+-connection.mtls is also set to unknown with Access Log Service.
 
+### Transition to version 1.8 
+
+From a new directory, get the correct istio build which points to the correct Mixer docker image.
+
+```bash
+wget https://storage.googleapis.com/istio-build/dev/1.8-alpha.9200d4ac35456a5a068fdc082cb20b401a92f971/istio-1.8-alpha.9200d4ac35456a5a068fdc082cb20b401a92f971-linux-amd64.tar.gz
+```
+Uncompress the directory:
+```bash
+tar -xf istio-1.8-alpha.9200d4ac35456a5a068fdc082cb20b401a92f971-linux-amd64.tar.gz
+```
+Enter the directory:
+```bash
+cd ./istio-1.8-alpha.9200d4ac35456a5a068fdc082cb20b401a92f971-linux-amd64/bin/
+```
+Using the istioctl executable, run:
+```bash
+istioctl install --profile=demo
+```
+Note, this must be run with a version 1.8 or higher or it may disable Mixer Server. 
+
+At this point, you are now running istio version 1.8 with a functional Mixer server.
 
