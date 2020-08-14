@@ -19,8 +19,9 @@ istioctl install --set profile=demo --set values.prometheus.enabled=true --set v
 ```
 This will install istio with a version of Mixer that can enable Ext-Authz for Mixer Check and Accesslog Service for Mixer Report.
 
-Then, copy and paste this configuration into the file enable_envoy_extauth.yaml:
-enable_envoy_extauth.yaml
+Then, copy and paste this configuration into the file `enable_envoy_extauth.yaml`:
+
+`enable_envoy_extauth.yaml`
 
 ```yaml
 
@@ -53,8 +54,9 @@ spec:
 
             timeout: 5s
 ```
-Then, copy and paste this configuration into the file enable_envoy_als.yaml:
-enable_envoy_als.yaml
+Then, copy and paste this configuration into the file `enable_envoy_als.yaml`:
+
+`enable_envoy_als.yaml`
 ```yaml
 
 apiVersion: networking.istio.io/v1alpha3
